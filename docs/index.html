@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="description" content="20 秒 Q 版角色小游戏和匿名留言板。">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="comments-api" content="https://dango-challenge-comments-4m2j.pinkaloes3.chatgpt.site/api/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dango-challenge-comments-4m2j.pinkaloes3.chatgpt.site; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>邢学辉是混蛋</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#main">邢学辉是混蛋</a>
+      <div class="topbar-actions">
+        <a class="jump" id="comments-link" href="#comments">留言板</a>
+        <span class="visitor"><span class="visitor-dot" aria-hidden="true"></span><span id="identity" role="status">连接中…</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame" id="main">
+    <div class="intro">
+      <h1>邢学辉是混蛋</h1>
+      <p>邢学辉的 Q 版形象会从不同格子冒出来。20 秒内，你能点中几次？</p>
+    </div>
+
+    <div class="workspace" id="workspace" data-sidebar="open">
+      <section class="tile anchor" aria-labelledby="game-title">
+        <div class="game-head">
+          <div><h2 id="game-title">来打邢学辉</h2><p id="game-status" role="status">准备好了就开局</p></div>
+          <span class="clock"><span class="icon timer-icon" aria-hidden="true"></span><span id="time" aria-label="剩余 20 秒">20.0</span><span class="seconds">秒</span></span>
+        </div>
+        <div class="board" id="board" role="group" aria-label="Q 版角色游戏区">
+          <button class="hole" type="button" aria-label="点第 1 格" disabled><span class="key">1</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 2 格" disabled><span class="key">2</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 3 格" disabled><span class="key">3</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 4 格" disabled><span class="key">4</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole active" type="button" aria-label="点第 5 格，角色在这里" disabled><span class="key">5</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 6 格" disabled><span class="key">6</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 7 格" disabled><span class="key">7</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 8 格" disabled><span class="key">8</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+          <button class="hole" type="button" aria-label="点第 9 格" disabled><span class="key">9</span><img class="target-portrait" src="./assets/portrait.png" alt=""></button>
+        </div>
+        <div class="game-actions">
+          <button class="action start" id="start" type="button"><span class="play-icon" aria-hidden="true"></span><span id="start-label">开始游戏</span></button>
+          <span class="game-hint">点击格子 · 或按数字 <kbd>1</kbd>–<kbd>9</kbd></span>
+          <span class="game-score">命中 <strong id="score-inline">0</strong> 次</span>
+        </div>
+      </section>
+
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="收起侧栏" title="收起侧栏">
+        <span class="toggle-triangle" aria-hidden="true"></span>
+      </button>
+
+      <aside class="tile sidebar" id="sidebar" aria-label="对局详情与留言">
+        <div class="sidebar-content" tabindex="0" role="region" aria-label="详情和留言列表">
+          <section class="details" aria-labelledby="details-title">
+            <div class="tile-title"><span class="icon-box" aria-hidden="true"><span class="icon bolt-icon"></span></span><h2 id="details-title">对局详情</h2></div>
+            <div class="stats">
+              <div class="stat">
+                <h3><span class="icon target-icon" aria-hidden="true"></span>本局命中</h3>
+                <div class="metric"><span id="score">0</span><span class="unit">次</span></div>
+              </div>
+              <div class="stat">
+                <h3><span class="icon trophy-icon" aria-hidden="true"></span>个人纪录</h3>
+                <div class="metric"><span id="best">0</span><span class="unit">次</span></div>
+              </div>
+            </div>
+            <p class="rules">点击亮起的格子，或按对应的数字键。点错不扣分，角色会越跳越快。</p>
+          </section>
+
+          <section class="comments" id="comments" tabindex="-1" aria-labelledby="comments-title">
+            <div class="tile-title">
+              <span class="icon-box" aria-hidden="true"><span class="icon bubble-icon"></span></span>
+              <h2 id="comments-title">留言板</h2>
+              <button class="quiet" id="refresh" type="button">刷新</button>
+            </div>
+            <p class="comments-state" id="comments-state" role="status">正在读取留言…</p>
+            <ul id="messages" class="messages" aria-label="最近的留言" hidden></ul>
+          </section>
+        </div>
+
+        <div class="compose">
+          <form id="comment-form">
+            <label class="sr-only" for="message">留言内容</label>
+            <textarea id="message" name="message" placeholder="以匿名身份留言…" maxlength="280" required></textarea>
+            <div class="form-actions"><span id="count">0 / 280</span><button id="post" class="action" type="submit" disabled>发布留言</button></div>
+            <p id="post-status" class="form-status" role="status"></p>
+          </form>
+        </div>
+      </aside>
+    </div>
+    <footer>个人纪录保存在当前浏览器</footer>
+  </main>
+</body>
+</html>
